@@ -1,0 +1,355 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FOOD BOX 2 - Admin Panel</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f4f5f7;color:#222}
+header{background:#171717;color:white;padding:18px 5%;display:flex;justify-content:space-between;align-items:center}
+header h2 span{color:#ff9829}
+.container{max-width:950px;margin:30px auto;padding:15px}
+.card{background:white;border-radius:12px;padding:22px;margin-bottom:22px;box-shadow:0 3px 15px #0000000c}
+h2,h3{margin-bottom:18px}
+input,textarea,select{width:100%;padding:13px;margin:8px 0 15px;border:1px solid #ddd;border-radius:7px;font-size:15px}
+textarea{min-height:85px;resize:vertical}
+label{font-weight:bold;font-size:13px}
+button{border:0;padding:12px 17px;border-radius:7px;cursor:pointer;font-weight:bold}
+.primary{background:#ff9829;color:#171717}
+.danger{background:#ffe5e5;color:#c62828}
+.secondary{background:#eee;color:#222}
+button:disabled{opacity:.5;cursor:not-allowed}
+.hidden{display:none!important}
+.shop{border:1px solid #eee;padding:15px;border-radius:10px;margin:12px 0;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.shop img{width:75px;height:75px;object-fit:contain;background:#fafafa;border-radius:8px}
+.shop-details{flex:1;min-width:140px}
+.shop-details p{font-size:13px;color:#777;margin-top:5px;overflow-wrap:anywhere}
+.actions{display:flex;gap:7px;flex-wrap:wrap}
+.status{font-size:12px;color:#16843a;font-weight:bold}
+.muted{color:#777;font-size:13px}
+#message{margin:12px 0;font-size:14px;overflow-wrap:anywhere}
+@media(max-width:500px){
+.container{padding:10px}
+.card{padding:16px}
+header h2{font-size:19px}
+.shop{align-items:flex-start}
+.actions{width:100%}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h2>FOOD BOX <span>2</span></h2>
+<button class="secondary hidden" id="logoutBtn">Logout</button>
+</header>
+
+<div class="container">
+
+<section class="card" id="loginSection">
+<h2>Admin Login</h2>
+<label>Email Address</label>
+<input type="email" id="email" placeholder="Admin email" autocomplete="username">
+
+<label>Password</label>
+<input type="password" id="password" placeholder="Admin password" autocomplete="current-password">
+
+<button class="primary" id="loginBtn">Login to Dashboard</button>
+<p id="loginMessage"></p>
+</section>
+
+<section id="dashboard" class="hidden">
+
+<div class="card">
+<h2 id="formTitle">Add New Shop</h2>
+
+<form id="shopForm">
+
+<input type="hidden" id="editId">
+
+<label>Shop Name *</label>
+<input id="shopName" required maxlength="100" placeholder="Example: Pizza House">
+
+<label>Shop Logo / Image URL *</label>
+<input id="imageUrl" type="url" required placeholder="https://example.com/logo.png">
+
+<label>Shop Description</label>
+<textarea id="description" maxlength="500" placeholder="Write shop description"></textarea>
+
+<label>Shop Redirect Link *</label>
+<input id="shopLink" type="url" required placeholder="https://example.com">
+
+<label>Status</label>
+<select id="status">
+<option value="active">Active</option>
+<option value="inactive">Inactive</option>
+</select>
+
+<button class="primary" type="submit" id="saveBtn">Save Shop</button>
+<button class="secondary hidden" type="button" id="cancelBtn">Cancel Edit</button>
+
+<p id="message"></p>
+</form>
+</div>
+
+<div class="card">
+<h3>All Shops</h3>
+<p class="muted" id="shopCount">Loading shops...</p>
+<div id="shopList"></div>
+</div>
+
+</section>
+</div>
+
+<script type="module">
+
+import {initializeApp}
+from "https://www.gstatic.com/firebasejs/12.7.0/firebase-app.js";
+
+import {
+getAuth,
+signInWithEmailAndPassword,
+onAuthStateChanged,
+signOut
+} from "https://www.gstatic.com/firebasejs/12.7.0/firebase-auth.js";
+
+import {
+getFirestore,
+collection,
+addDoc,
+updateDoc,
+deleteDoc,
+doc,
+onSnapshot,
+serverTimestamp
+} from "https://www.gstatic.com/firebasejs/12.7.0/firebase-firestore.js";
+
+// USE YOUR REAL FIREBASE CONFIGURATION
+const firebaseConfig = {
+apiKey: "PASTE_ACTUAL_API_KEY",
+authDomain: "food-box2-655c6.firebaseapp.com",
+projectId: "food-box2-655c6",
+storageBucket: "food-box2-655c6.firebasestorage.app",
+messagingSenderId: "PASTE_ACTUAL_SENDER_ID",
+appId: "PASTE_ACTUAL_APP_ID"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+const $ = id => document.getElementById(id);
+
+let unsubscribe = null;
+let currentUser = null;
+
+function validURL(value) {
+try {
+const u = new URL(value);
+return u.protocol === "https:" || u.protocol === "http:";
+} catch {
+return false;
+}
+}
+
+function message(text, color="red") {
+$("message").textContent = text;
+$("message").style.color = color;
+}
+
+function resetForm() {
+$("shopForm").reset();
+$("editId").value = "";
+$("formTitle").textContent = "Add New Shop";
+$("saveBtn").textContent = "Save Shop";
+$("cancelBtn").classList.add("hidden");
+}
+
+$("loginBtn").addEventListener("click", async () => {
+const email = $("email").value.trim();
+const password = $("password").value;
+
+if (!email || !password) {
+$("loginMessage").textContent = "Enter email and password.";
+return;
+}
+
+$("loginBtn").disabled = true;
+$("loginMessage").textContent = "Logging in...";
+
+try {
+await signInWithEmailAndPassword(auth,email,password);
+} catch(error) {
+$("loginMessage").textContent = error.message;
+} finally {
+$("loginBtn").disabled = false;
+}
+});
+
+onAuthStateChanged(auth, user => {
+currentUser = user;
+
+if(user) {
+$("loginSection").classList.add("hidden");
+$("dashboard").classList.remove("hidden");
+$("logoutBtn").classList.remove("hidden");
+
+if(unsubscribe) unsubscribe();
+
+unsubscribe = onSnapshot(
+collection(db,"shops"),
+snapshot => {
+const shops = snapshot.docs.map(d => ({
+id:d.id,...d.data()
+}));
+renderShops(shops);
+},
+error => {
+$("shopCount").textContent = "Error loading shops: " + error.message;
+}
+);
+
+} else {
+if(unsubscribe) unsubscribe();
+unsubscribe = null;
+$("dashboard").classList.add("hidden");
+$("loginSection").classList.remove("hidden");
+$("logoutBtn").classList.add("hidden");
+}
+});
+
+$("logoutBtn").addEventListener("click",async()=>{
+await signOut(auth);
+});
+
+$("shopForm").addEventListener("submit",async event=>{
+event.preventDefault();
+
+if(!currentUser) return;
+
+const name = $("shopName").value.trim();
+const imageUrl = $("imageUrl").value.trim();
+const description = $("description").value.trim();
+const link = $("shopLink").value.trim();
+const status = $("status").value;
+
+if(!validURL(imageUrl) || !validURL(link)){
+message("Please enter valid HTTP or HTTPS URLs.");
+return;
+}
+
+const data = {
+name,
+imageUrl,
+description,
+link,
+status
+};
+
+$("saveBtn").disabled = true;
+
+try {
+const id = $("editId").value;
+
+if(id) {
+await updateDoc(doc(db,"shops",id),data);
+message("Shop updated successfully!","green");
+} else {
+await addDoc(collection(db,"shops"),{
+...data,
+createdAt:serverTimestamp()
+});
+message("Shop added successfully!","green");
+}
+
+resetForm();
+
+} catch(error) {
+message("Error: "+error.message);
+} finally {
+$("saveBtn").disabled = false;
+}
+});
+
+function renderShops(shops) {
+$("shopCount").textContent = shops.length+" shops found";
+const list = $("shopList");
+list.replaceChildren();
+
+if(!shops.length){
+list.textContent="No shops added yet.";
+return;
+}
+
+shops.forEach(shop=>{
+const box=document.createElement("div");
+box.className="shop";
+
+const img=document.createElement("img");
+img.alt="Shop logo";
+img.src=validURL(shop.imageUrl || "") ? shop.imageUrl : "https://placehold.co/100?text=Shop";
+
+const details=document.createElement("div");
+details.className="shop-details";
+
+const title=document.createElement("strong");
+title.textContent=shop.name || "Unnamed Shop";
+
+const desc=document.createElement("p");
+desc.textContent=shop.description || "";
+
+const status=document.createElement("p");
+status.className="status";
+status.textContent=shop.status || "active";
+
+details.append(title,desc,status);
+
+const actions=document.createElement("div");
+actions.className="actions";
+
+const edit=document.createElement("button");
+edit.className="secondary";
+edit.textContent="Edit";
+
+edit.onclick=()=>{
+$("editId").value=shop.id;
+$("shopName").value=shop.name || "";
+$("imageUrl").value=shop.imageUrl || "";
+$("description").value=shop.description || "";
+$("shopLink").value=shop.link || "";
+$("status").value=shop.status || "active";
+$("formTitle").textContent="Edit Shop";
+$("saveBtn").textContent="Update Shop";
+$("cancelBtn").classList.remove("hidden");
+window.scrollTo({top:0,behavior:"smooth"});
+};
+
+const del=document.createElement("button");
+del.className="danger";
+del.textContent="Delete";
+
+del.onclick=async()=>{
+if(!confirm("Are you sure you want to delete this shop?")) return;
+
+try{
+await deleteDoc(doc(db,"shops",shop.id));
+} catch(error) {
+alert("Delete failed: "+error.message);
+}
+};
+
+actions.append(edit,del);
+box.append(img,details,actions);
+list.append(box);
+});
+}
+
+$("cancelBtn").addEventListener("click",resetForm);
+
+</script>
+</body>
+</html>
