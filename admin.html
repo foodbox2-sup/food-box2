@@ -1,109 +1,583 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FOOD BOX 2 - Admin Panel</title>
+<title>FOOD BOX 2 | Admin Dashboard</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
 <style>
+:root{
+ --orange:#ff9829;
+ --dark:#171923;
+ --sidebar:#191c28;
+ --bg:#f5f6fa;
+ --text:#222536;
+ --muted:#8c91a3;
+ --green:#16a36a;
+ --red:#e34f58;
+ --blue:#5378ed;
+ --border:#eceef3;
+}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial,sans-serif;background:#f4f5f7;color:#222}
-header{background:#171717;color:white;padding:18px 5%;display:flex;justify-content:space-between;align-items:center}
-header h2 span{color:#ff9829}
-.container{max-width:950px;margin:30px auto;padding:15px}
-.card{background:white;border-radius:12px;padding:22px;margin-bottom:22px;box-shadow:0 3px 15px #0000000c}
-h2,h3{margin-bottom:18px}
-input,textarea,select{width:100%;padding:13px;margin:8px 0 15px;border:1px solid #ddd;border-radius:7px;font-size:15px}
-textarea{min-height:85px;resize:vertical}
-label{font-weight:bold;font-size:13px}
-button{border:0;padding:12px 17px;border-radius:7px;cursor:pointer;font-weight:bold}
-.primary{background:#ff9829;color:#171717}
-.danger{background:#ffe5e5;color:#c62828}
-.secondary{background:#eee;color:#222}
-button:disabled{opacity:.5;cursor:not-allowed}
+body{
+ font-family:Inter,Arial,sans-serif;
+ background:var(--bg);
+ color:var(--text);
+}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer;border:0}
 .hidden{display:none!important}
-.shop{border:1px solid #eee;padding:15px;border-radius:10px;margin:12px 0;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
-.shop img{width:75px;height:75px;object-fit:contain;background:#fafafa;border-radius:8px}
-.shop-details{flex:1;min-width:140px}
-.shop-details p{font-size:13px;color:#777;margin-top:5px;overflow-wrap:anywhere}
-.actions{display:flex;gap:7px;flex-wrap:wrap}
-.status{font-size:12px;color:#16843a;font-weight:bold}
-.muted{color:#777;font-size:13px}
-#message{margin:12px 0;font-size:14px;overflow-wrap:anywhere}
-@media(max-width:500px){
-.container{padding:10px}
-.card{padding:16px}
-header h2{font-size:19px}
-.shop{align-items:flex-start}
-.actions{width:100%}
+
+/* LOGIN */
+#loginSection{
+ min-height:100vh;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ padding:20px;
+ background:linear-gradient(135deg,#191c28,#34394c);
+}
+.login-card{
+ background:white;
+ width:100%;
+ max-width:420px;
+ padding:38px;
+ border-radius:22px;
+ box-shadow:0 20px 70px #0003;
+}
+.logo{
+ width:58px;height:58px;
+ background:var(--orange);
+ display:grid;place-items:center;
+ border-radius:16px;
+ font-size:25px;
+ color:#171923;
+ margin-bottom:24px;
+}
+.login-card h1{font-size:25px;margin-bottom:9px}
+.login-card .sub{color:var(--muted);font-size:13px;margin-bottom:27px}
+.field{margin-bottom:17px}
+.field label{
+ display:block;font-size:12px;
+ font-weight:700;margin-bottom:9px;
+}
+.field input,.field textarea,.field select{
+ width:100%;padding:13px 14px;
+ border:1px solid var(--border);
+ border-radius:9px;outline:none;
+ background:#fafbfc;font-size:13px;
+}
+.field input:focus,.field textarea:focus,.field select:focus{
+ border-color:var(--orange);
+ box-shadow:0 0 0 3px #ff982922;
+}
+.btn{
+ padding:12px 17px;border-radius:9px;
+ font-size:12px;font-weight:700;
+ display:inline-flex;align-items:center;
+ justify-content:center;gap:8px;
+ transition:.2s;
+}
+.btn:hover{transform:translateY(-1px)}
+.btn-primary{background:var(--orange);color:#171923}
+.btn-dark{background:var(--dark);color:white}
+.btn-light{background:#f0f1f5;color:#333}
+.btn-danger{background:#fff0f0;color:var(--red)}
+.full{width:100%}
+#loginMessage{font-size:12px;color:var(--red);margin-top:14px}
+
+/* APP */
+#dashboard{min-height:100vh}
+.sidebar{
+ width:255px;background:var(--sidebar);
+ position:fixed;left:0;top:0;bottom:0;
+ padding:25px 18px;color:white;
+ z-index:10;transition:.3s;
+}
+.brand{
+ font-size:22px;font-weight:800;
+ padding:5px 10px 35px;
+ letter-spacing:-1px;
+}
+.brand span{color:var(--orange)}
+.brand small{
+ display:block;font-size:9px;
+ color:#9298a9;letter-spacing:2px;
+ margin-top:7px;font-weight:500;
+}
+.nav-label{
+ color:#777f94;font-size:10px;
+ font-weight:700;letter-spacing:1.5px;
+ padding:10px 12px;margin-bottom:7px;
+}
+.nav-link{
+ display:flex;align-items:center;
+ gap:13px;padding:13px 14px;
+ border-radius:9px;color:#a9aec0;
+ font-size:12px;font-weight:600;
+ cursor:pointer;margin-bottom:5px;
+ transition:.2s;
+}
+.nav-link i{width:18px;text-align:center}
+.nav-link:hover,.nav-link.active{
+ background:#ffffff12;color:white;
+}
+.nav-link.active{border-left:3px solid var(--orange)}
+.sidebar-bottom{
+ position:absolute;bottom:25px;left:18px;right:18px;
+ border-top:1px solid #ffffff18;padding-top:20px;
+}
+.profile{
+ display:flex;align-items:center;gap:11px;
+ padding:10px;
+}
+.avatar{
+ width:38px;height:38px;
+ border-radius:50%;background:var(--orange);
+ color:#171923;display:grid;place-items:center;
+ font-weight:800;
+}
+.profile small{display:block;color:#9298a9;font-size:10px;margin-top:4px}
+.logout{color:#ff9292;cursor:pointer;font-size:12px;margin-top:17px;padding:10px}
+
+.main{
+ margin-left:255px;
+ min-height:100vh;
+}
+.topbar{
+ height:76px;background:white;
+ border-bottom:1px solid var(--border);
+ display:flex;align-items:center;
+ justify-content:space-between;
+ padding:0 35px;
+ position:sticky;top:0;z-index:5;
+}
+.top-left{display:flex;align-items:center;gap:15px}
+.topbar h2{font-size:17px}
+.topbar p{font-size:11px;color:var(--muted);margin-top:5px}
+.top-right{display:flex;align-items:center;gap:15px}
+.admin-tag{
+ background:#fff5e9;color:#bc721b;
+ padding:9px 13px;border-radius:20px;
+ font-size:10px;font-weight:700;
+}
+.menu-btn{display:none;background:none;font-size:21px;color:#333}
+
+.content{padding:30px 35px;max-width:1500px;margin:auto}
+.welcome{
+ display:flex;justify-content:space-between;
+ align-items:center;gap:15px;margin-bottom:25px;
+}
+.welcome h1{font-size:23px;letter-spacing:-.7px}
+.welcome p{font-size:12px;color:var(--muted);margin-top:8px}
+.date-label{font-size:11px;color:var(--muted)}
+
+/* STAT CARDS */
+.stats{
+ display:grid;grid-template-columns:repeat(3,1fr);
+ gap:17px;margin-bottom:25px;
+}
+.stat-card{
+ background:white;border:1px solid var(--border);
+ padding:21px;border-radius:13px;
+ display:flex;align-items:center;
+ justify-content:space-between;
+ box-shadow:0 3px 15px #17203a05;
+}
+.stat-card p{font-size:11px;color:var(--muted);font-weight:600}
+.stat-card h2{font-size:28px;margin-top:10px}
+.stat-icon{
+ width:48px;height:48px;border-radius:13px;
+ display:grid;place-items:center;font-size:19px;
+}
+.orange{background:#fff1df;color:#ee9225}
+.green{background:#e5f8ee;color:#16a36a}
+.red{background:#ffeded;color:#e34f58}
+
+/* PANELS */
+.panel{
+ background:white;border:1px solid var(--border);
+ border-radius:13px;padding:23px;
+ margin-bottom:23px;
+ box-shadow:0 3px 15px #17203a05;
+}
+.panel-head{
+ display:flex;align-items:center;
+ justify-content:space-between;
+ gap:12px;margin-bottom:22px;
+}
+.panel-head h3{font-size:15px}
+.panel-head p{font-size:11px;color:var(--muted);margin-top:5px}
+.form-grid{
+ display:grid;grid-template-columns:1fr 1fr;
+ gap:0 18px;
+}
+.form-grid .full-width{grid-column:1/-1}
+.field textarea{min-height:90px;resize:vertical}
+.form-actions{display:flex;gap:10px;flex-wrap:wrap}
+
+/* SEARCH */
+.toolbar{
+ display:flex;align-items:center;
+ justify-content:space-between;
+ gap:12px;flex-wrap:wrap;margin-bottom:20px;
+}
+.search-box{position:relative;flex:1;max-width:350px}
+.search-box i{
+ position:absolute;left:13px;top:50%;
+ transform:translateY(-50%);
+ color:#999;font-size:13px;
+}
+.search-box input{
+ width:100%;padding:12px 12px 12px 37px;
+ border:1px solid var(--border);
+ border-radius:9px;font-size:12px;outline:none;
+}
+.toolbar select{
+ padding:12px;border:1px solid var(--border);
+ border-radius:9px;font-size:12px;
+ background:white;outline:none;
+}
+
+/* SHOP CARDS */
+.shop-grid{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:15px;
+}
+.shop{
+ border:1px solid var(--border);
+ border-radius:12px;padding:16px;
+ display:flex;gap:14px;
+ align-items:center;min-width:0;
+ transition:.2s;
+}
+.shop:hover{
+ border-color:#ffd39d;
+ box-shadow:0 5px 20px #00000008;
+ transform:translateY(-2px);
+}
+.shop img{
+ width:67px;height:67px;object-fit:contain;
+ border-radius:11px;background:#f7f7f7;
+ border:1px solid var(--border);
+}
+.shop-details{flex:1;min-width:0}
+.shop-details strong{
+ display:block;font-size:13px;
+ overflow-wrap:anywhere;
+}
+.shop-details p{
+ color:var(--muted);font-size:10px;
+ margin-top:7px;line-height:1.5;
+ overflow-wrap:anywhere;
+}
+.status{
+ display:inline-block;padding:5px 9px;
+ border-radius:20px;font-size:9px;
+ font-weight:700;margin-top:9px;
+}
+.status.active{background:#e7f8ef;color:#138653}
+.status.inactive{background:#fff0f0;color:#d74a54}
+.shop-actions{display:flex;gap:6px;margin-top:12px}
+.shop-actions button{
+ padding:8px 10px;border-radius:7px;
+ font-size:10px;font-weight:700;
+}
+.empty{
+ text-align:center;padding:45px 10px;
+ color:var(--muted);font-size:12px;
+}
+.empty i{font-size:32px;margin-bottom:15px;color:#d1d4dd;display:block}
+#message{font-size:12px;margin-top:13px;min-height:17px}
+.footer{text-align:center;padding:20px;color:#9a9eac;font-size:10px}
+
+/* MOBILE */
+@media(max-width:950px){
+ .sidebar{transform:translateX(-100%)}
+ .sidebar.open{transform:translateX(0)}
+ .main{margin-left:0}
+ .menu-btn{display:block}
+ .topbar{padding:0 20px}
+ .content{padding:25px 20px}
+}
+@media(max-width:650px){
+ .stats{grid-template-columns:1fr}
+ .shop-grid{grid-template-columns:1fr}
+ .form-grid{grid-template-columns:1fr}
+ .form-grid .full-width{grid-column:auto}
+ .content{padding:18px 13px}
+ .panel{padding:16px}
+ .welcome{align-items:flex-start;flex-direction:column}
+ .date-label{display:none}
+ .topbar{height:65px}
+ .topbar h2{font-size:14px}
+ .login-card{padding:27px}
+ .shop{flex-wrap:wrap}
+ .shop-actions{flex-wrap:wrap}
+ .admin-tag{font-size:9px;padding:8px}
 }
 </style>
 </head>
 
 <body>
 
-<header>
-<h2>FOOD BOX <span>2</span></h2>
-<button class="secondary hidden" id="logoutBtn">Logout</button>
-</header>
+<!-- LOGIN -->
+<section id="loginSection">
+ <div class="login-card">
+  <div class="logo"><i class="fa-solid fa-burger"></i></div>
+  <h1>Welcome Back!</h1>
+  <p class="sub">Sign in to manage your FOOD BOX 2 dashboard.</p>
 
-<div class="container">
-
-<section class="card" id="loginSection">
-<h2>Admin Login</h2>
-<label>Email Address</label>
-<input type="email" id="email" placeholder="Admin email" autocomplete="username">
-
-<label>Password</label>
-<input type="password" id="password" placeholder="Admin password" autocomplete="current-password">
-
-<button class="primary" id="loginBtn">Login to Dashboard</button>
-<p id="loginMessage"></p>
+  <form id="loginForm">
+   <div class="field">
+    <label>Email Address</label>
+    <input type="email" id="email" placeholder="admin@example.com" required autocomplete="username">
+   </div>
+   <div class="field">
+    <label>Password</label>
+    <input type="password" id="password" placeholder="Enter your password" required autocomplete="current-password">
+   </div>
+   <button class="btn btn-primary full" type="submit" id="loginBtn">
+    Login to Dashboard <i class="fa-solid fa-arrow-right"></i>
+   </button>
+  </form>
+  <p id="loginMessage"></p>
+ </div>
 </section>
 
+<!-- DASHBOARD -->
 <section id="dashboard" class="hidden">
 
-<div class="card">
-<h2 id="formTitle">Add New Shop</h2>
+<aside class="sidebar" id="sidebar">
+ <div class="brand">FOOD BOX <span>2.</span>
+  <small>ADMINISTRATION PANEL</small>
+ </div>
 
-<form id="shopForm">
+ <div class="nav-label">MAIN MENU</div>
 
-<input type="hidden" id="editId">
+ <div class="nav-link active" id="overviewNav" onclick="showSection('overview')">
+  <i class="fa-solid fa-chart-pie"></i> Overview
+ </div>
 
-<label>Shop Name *</label>
-<input id="shopName" required maxlength="100" placeholder="Example: Pizza House">
+ <div class="nav-link" id="shopsNav" onclick="showSection('shops')">
+  <i class="fa-solid fa-store"></i> Shop Management
+ </div>
 
-<label>Shop Logo / Image URL *</label>
-<input id="imageUrl" type="url" required placeholder="https://example.com/logo.png">
+ <div class="nav-label" style="margin-top:20px">ACCOUNT</div>
 
-<label>Shop Description</label>
-<textarea id="description" maxlength="500" placeholder="Write shop description"></textarea>
+ <div class="nav-link" onclick="showSection('settings')">
+  <i class="fa-solid fa-gear"></i> Admin Settings
+ </div>
 
-<label>Shop Redirect Link *</label>
-<input id="shopLink" type="url" required placeholder="https://example.com">
+ <div class="sidebar-bottom">
+  <div class="profile">
+   <div class="avatar">A</div>
+   <div><strong style="font-size:12px">Administrator</strong>
+    <small>Super Admin</small>
+   </div>
+  </div>
+  <div class="logout" id="logoutBtn">
+   <i class="fa-solid fa-right-from-bracket"></i> Sign Out
+  </div>
+ </div>
+</aside>
 
-<label>Status</label>
-<select id="status">
-<option value="active">Active</option>
-<option value="inactive">Inactive</option>
-</select>
+<main class="main">
 
-<button class="primary" type="submit" id="saveBtn">Save Shop</button>
-<button class="secondary hidden" type="button" id="cancelBtn">Cancel Edit</button>
+ <header class="topbar">
+  <div class="top-left">
+   <button class="menu-btn" id="menuBtn"><i class="fa-solid fa-bars"></i></button>
+   <div>
+    <h2 id="pageTitle">Dashboard Overview</h2>
+    <p>FOOD BOX 2 / Admin Panel</p>
+   </div>
+  </div>
+  <div class="top-right">
+   <div class="admin-tag"><i class="fa-solid fa-shield-halved"></i> ADMIN ACCESS</div>
+  </div>
+ </header>
 
-<p id="message"></p>
-</form>
-</div>
+ <div class="content">
 
-<div class="card">
-<h3>All Shops</h3>
-<p class="muted" id="shopCount">Loading shops...</p>
-<div id="shopList"></div>
-</div>
+ <!-- OVERVIEW -->
+ <section id="overviewSection">
+  <div class="welcome">
+   <div>
+    <h1>Welcome to FOOD BOX 2 👋</h1>
+    <p>Manage your shops and monitor your platform.</p>
+   </div>
+   <div class="date-label" id="currentDate"></div>
+  </div>
 
+  <div class="stats">
+   <div class="stat-card">
+    <div><p>Total Shops</p><h2 id="totalShops">0</h2></div>
+    <div class="stat-icon orange"><i class="fa-solid fa-store"></i></div>
+   </div>
+   <div class="stat-card">
+    <div><p>Active Shops</p><h2 id="activeShops">0</h2></div>
+    <div class="stat-icon green"><i class="fa-solid fa-circle-check"></i></div>
+   </div>
+   <div class="stat-card">
+    <div><p>Inactive Shops</p><h2 id="inactiveShops">0</h2></div>
+    <div class="stat-icon red"><i class="fa-solid fa-circle-pause"></i></div>
+   </div>
+  </div>
+
+  <div class="panel">
+   <div class="panel-head">
+    <div>
+     <h3>Quick Actions</h3>
+     <p>Manage your food partners easily.</p>
+    </div>
+   </div>
+   <button class="btn btn-primary" onclick="showSection('shops');resetForm()">
+    <i class="fa-solid fa-plus"></i> Add New Shop
+   </button>
+   <button class="btn btn-light" onclick="showSection('shops')">
+    <i class="fa-solid fa-store"></i> View All Shops
+   </button>
+  </div>
+
+  <div class="panel">
+   <div class="panel-head">
+    <div>
+     <h3>Recently Added Shops</h3>
+     <p>Your latest shop listings.</p>
+    </div>
+    <button class="btn btn-light" onclick="showSection('shops')">View All</button>
+   </div>
+   <div class="shop-grid" id="recentList"></div>
+  </div>
+ </section>
+
+ <!-- SHOP MANAGEMENT -->
+ <section id="shopsSection" class="hidden">
+
+  <div class="welcome">
+   <div>
+    <h1>Shop Management</h1>
+    <p>Add, edit and manage your shop listings.</p>
+   </div>
+  </div>
+
+  <div class="panel" id="formPanel">
+   <div class="panel-head">
+    <div>
+     <h3 id="formTitle">Add New Shop</h3>
+     <p>Enter your shop information below.</p>
+    </div>
+    <div class="stat-icon orange"><i class="fa-solid fa-shop"></i></div>
+   </div>
+
+   <form id="shopForm">
+    <input type="hidden" id="editId">
+
+    <div class="form-grid">
+     <div class="field">
+      <label>Shop Name *</label>
+      <input id="shopName" required maxlength="100" placeholder="Example: Pizza House">
+     </div>
+
+     <div class="field">
+      <label>Shop Status *</label>
+      <select id="status">
+       <option value="active">Active</option>
+       <option value="inactive">Inactive</option>
+      </select>
+     </div>
+
+     <div class="field full-width">
+      <label>Shop Logo / Image URL *</label>
+      <input id="imageUrl" type="url" required placeholder="https://example.com/logo.png">
+     </div>
+
+     <div class="field full-width">
+      <label>Shop Description</label>
+      <textarea id="description" maxlength="500" placeholder="Write about your shop..."></textarea>
+     </div>
+
+     <div class="field full-width">
+      <label>Shop Redirect Link *</label>
+      <input id="shopLink" type="url" required placeholder="https://example.com">
+     </div>
+    </div>
+
+    <div class="form-actions">
+     <button class="btn btn-primary" type="submit" id="saveBtn">
+      <i class="fa-solid fa-floppy-disk"></i> Save Shop
+     </button>
+     <button class="btn btn-light hidden" type="button" id="cancelBtn">
+      Cancel Edit
+     </button>
+    </div>
+    <p id="message"></p>
+   </form>
+  </div>
+
+  <div class="panel">
+   <div class="panel-head">
+    <div>
+     <h3>All Shops</h3>
+     <p id="shopCount">Loading shops...</p>
+    </div>
+   </div>
+
+   <div class="toolbar">
+    <div class="search-box">
+     <i class="fa-solid fa-magnifying-glass"></i>
+     <input type="search" id="searchInput" placeholder="Search shops...">
+    </div>
+    <select id="filterStatus">
+     <option value="all">All Status</option>
+     <option value="active">Active</option>
+     <option value="inactive">Inactive</option>
+    </select>
+   </div>
+
+   <div class="shop-grid" id="shopList"></div>
+  </div>
+ </section>
+
+ <!-- SETTINGS -->
+ <section id="settingsSection" class="hidden">
+  <div class="welcome">
+   <div>
+    <h1>Admin Settings</h1>
+    <p>Account and dashboard information.</p>
+   </div>
+  </div>
+  <div class="panel">
+   <div class="panel-head">
+    <div>
+     <h3>Administrator Account</h3>
+     <p>Currently signed in account.</p>
+    </div>
+   </div>
+   <div class="field">
+    <label>Admin Email</label>
+    <input id="adminEmail" readonly>
+   </div>
+   <button class="btn btn-danger" id="settingsLogout">
+    <i class="fa-solid fa-right-from-bracket"></i> Logout
+   </button>
+  </div>
+  <div class="panel">
+   <h3>Platform Information</h3>
+   <p style="font-size:12px;color:#888;margin-top:10px">FOOD BOX 2 Admin Dashboard</p>
+   <p style="font-size:12px;color:#888;margin-top:8px">Database: Firebase Firestore</p>
+   <p style="font-size:12px;color:#888;margin-top:8px">Authentication: Firebase Authentication</p>
+  </div>
+ </section>
+
+ <div class="footer">© 2026 FOOD BOX 2. All Rights Reserved.</div>
+ </div>
+</main>
 </section>
-</div>
 
 <script type="module">
 
@@ -111,21 +585,21 @@ import {initializeApp}
 from "https://www.gstatic.com/firebasejs/12.7.0/firebase-app.js";
 
 import {
-getAuth,
-signInWithEmailAndPassword,
-onAuthStateChanged,
-signOut
+ getAuth,
+ signInWithEmailAndPassword,
+ onAuthStateChanged,
+ signOut
 } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-auth.js";
 
 import {
-getFirestore,
-collection,
-addDoc,
-updateDoc,
-deleteDoc,
-doc,
-onSnapshot,
-serverTimestamp
+ getFirestore,
+ collection,
+ addDoc,
+ updateDoc,
+ deleteDoc,
+ doc,
+ onSnapshot,
+ serverTimestamp
 } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-firestore.js";
 
 // For Firebase JS SDK v7.20.0 and later, measurementId is optional
@@ -138,7 +612,7 @@ const firebaseConfig = {
   appId: "1:774279571546:web:1e97a8eefddbf6cd17d063",
   measurementId: "G-TT0Y8GVQ73"
 };
-  
+
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
@@ -147,207 +621,298 @@ const $ = id => document.getElementById(id);
 
 let unsubscribe = null;
 let currentUser = null;
+let allShops = [];
 
-function validURL(value) {
-try {
-const u = new URL(value);
-return u.protocol === "https:" || u.protocol === "http:";
-} catch {
-return false;
-}
-}
-
-function message(text, color="red") {
-$("message").textContent = text;
-$("message").style.color = color;
+function validURL(value){
+ try{
+  const u = new URL(value);
+  return u.protocol === "https:" || u.protocol === "http:";
+ }catch{return false;}
 }
 
-function resetForm() {
-$("shopForm").reset();
-$("editId").value = "";
-$("formTitle").textContent = "Add New Shop";
-$("saveBtn").textContent = "Save Shop";
-$("cancelBtn").classList.add("hidden");
+function showMessage(text,color="red"){
+ $("message").textContent=text;
+ $("message").style.color=color;
 }
 
-$("loginBtn").addEventListener("click", async () => {
-const email = $("email").value.trim();
-const password = $("password").value;
-
-if (!email || !password) {
-$("loginMessage").textContent = "Enter email and password.";
-return;
+function resetForm(){
+ $("shopForm").reset();
+ $("editId").value="";
+ $("formTitle").textContent="Add New Shop";
+ $("saveBtn").innerHTML='<i class="fa-solid fa-floppy-disk"></i> Save Shop';
+ $("cancelBtn").classList.add("hidden");
+ $("message").textContent="";
 }
 
-$("loginBtn").disabled = true;
-$("loginMessage").textContent = "Logging in...";
+window.resetForm=resetForm;
 
-try {
-await signInWithEmailAndPassword(auth,email,password);
-} catch(error) {
-$("loginMessage").textContent = error.message;
-} finally {
-$("loginBtn").disabled = false;
-}
+window.showSection=function(section){
+ ["overview","shops","settings"].forEach(name=>{
+  $(name+"Section").classList.toggle("hidden",name!==section);
+  $(name+"Nav").classList.toggle("active",name===section);
+ });
+ const titles={
+  overview:"Dashboard Overview",
+  shops:"Shop Management",
+  settings:"Admin Settings"
+ };
+ $("pageTitle").textContent=titles[section];
+ $("sidebar").classList.remove("open");
+ window.scrollTo({top:0,behavior:"smooth"});
+};
+
+$("menuBtn").addEventListener("click",()=>{
+ $("sidebar").classList.toggle("open");
 });
 
-onAuthStateChanged(auth, user => {
-currentUser = user;
-
-if(user) {
-$("loginSection").classList.add("hidden");
-$("dashboard").classList.remove("hidden");
-$("logoutBtn").classList.remove("hidden");
-
-if(unsubscribe) unsubscribe();
-
-unsubscribe = onSnapshot(
-collection(db,"shops"),
-snapshot => {
-const shops = snapshot.docs.map(d => ({
-id:d.id,...d.data()
-}));
-renderShops(shops);
-},
-error => {
-$("shopCount").textContent = "Error loading shops: " + error.message;
-}
-);
-
-} else {
-if(unsubscribe) unsubscribe();
-unsubscribe = null;
-$("dashboard").classList.add("hidden");
-$("loginSection").classList.remove("hidden");
-$("logoutBtn").classList.add("hidden");
-}
+$("currentDate").textContent=new Date().toLocaleDateString("en-IN",{
+ weekday:"long",day:"numeric",month:"long",year:"numeric"
 });
 
-$("logoutBtn").addEventListener("click",async()=>{
-await signOut(auth);
+// LOGIN
+$("loginForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+
+ const email=$("email").value.trim();
+ const password=$("password").value;
+
+ $("loginBtn").disabled=true;
+ $("loginMessage").textContent="Signing in...";
+
+ try{
+  await signInWithEmailAndPassword(auth,email,password);
+ }catch(error){
+  $("loginMessage").textContent=error.message;
+ }finally{
+  $("loginBtn").disabled=false;
+ }
 });
 
+// AUTH STATE
+onAuthStateChanged(auth,user=>{
+ currentUser=user;
+
+ if(user){
+  $("loginSection").classList.add("hidden");
+  $("dashboard").classList.remove("hidden");
+  $("adminEmail").value=user.email||"";
+  $("loginMessage").textContent="";
+
+  if(unsubscribe)unsubscribe();
+
+  unsubscribe=onSnapshot(collection(db,"shops"),snapshot=>{
+   allShops=snapshot.docs.map(d=>({id:d.id,...d.data()}));
+   updateStats();
+   renderShops();
+   renderRecent();
+  },error=>{
+   $("shopCount").textContent="Database error: "+error.message;
+  });
+
+ }else{
+  if(unsubscribe)unsubscribe();
+  unsubscribe=null;
+  allShops=[];
+  $("dashboard").classList.add("hidden");
+  $("loginSection").classList.remove("hidden");
+  $("email").value="";
+  $("password").value="";
+  $("loginMessage").textContent="";
+ }
+});
+
+// LOGOUT
+async function logout(){
+ try{await signOut(auth)}
+ catch(error){alert(error.message)}
+}
+$("logoutBtn").addEventListener("click",logout);
+$("settingsLogout").addEventListener("click",logout);
+
+// STATISTICS
+function updateStats(){
+ const total=allShops.length;
+ const active=allShops.filter(s=>s.status==="active").length;
+
+ $("totalShops").textContent=total;
+ $("activeShops").textContent=active;
+ $("inactiveShops").textContent=total-active;
+}
+
+// CREATE SHOP CARD SAFELY
+function createShopCard(shop){
+ const box=document.createElement("div");
+ box.className="shop";
+
+ const img=document.createElement("img");
+ img.alt="Shop Logo";
+ img.src=validURL(shop.imageUrl||"")
+  ?shop.imageUrl
+  :"https://placehold.co/100x100?text=Shop";
+
+ img.onerror=()=>{img.src="https://placehold.co/100x100?text=Shop"};
+
+ const details=document.createElement("div");
+ details.className="shop-details";
+
+ const title=document.createElement("strong");
+ title.textContent=shop.name||"Unnamed Shop";
+
+ const desc=document.createElement("p");
+ desc.textContent=shop.description||"No description available";
+
+ const status=document.createElement("span");
+ status.className="status "+(shop.status==="inactive"?"inactive":"active");
+ status.textContent=shop.status||"active";
+
+ const actions=document.createElement("div");
+ actions.className="shop-actions";
+
+ const edit=document.createElement("button");
+ edit.className="btn-light";
+ edit.innerHTML='<i class="fa-solid fa-pen"></i> Edit';
+ edit.addEventListener("click",()=>editShop(shop));
+
+ const del=document.createElement("button");
+ del.className="btn-danger";
+ del.innerHTML='<i class="fa-solid fa-trash"></i> Delete';
+ del.addEventListener("click",()=>deleteShop(shop));
+
+ actions.append(edit,del);
+ details.append(title,desc,status,actions);
+ box.append(img,details);
+
+ return box;
+}
+
+// SHOP LIST
+function renderShops(){
+ const list=$("shopList");
+ list.replaceChildren();
+
+ const query=$("searchInput").value.trim().toLowerCase();
+ const filter=$("filterStatus").value;
+
+ const filtered=allShops.filter(shop=>{
+  const matchesName=(shop.name||"").toLowerCase().includes(query);
+  const matchesStatus=filter==="all"||shop.status===filter;
+  return matchesName&&matchesStatus;
+ });
+
+ $("shopCount").textContent=filtered.length+" shops found";
+
+ if(!filtered.length){
+  const empty=document.createElement("div");
+  empty.className="empty";
+  const icon=document.createElement("i");
+  icon.className="fa-solid fa-store";
+  const text=document.createElement("p");
+  text.textContent=allShops.length?"No matching shops found.":"No shops added yet.";
+  empty.append(icon,text);
+  list.append(empty);
+  return;
+ }
+
+ filtered.forEach(shop=>list.append(createShopCard(shop)));
+}
+
+// RECENT SHOPS
+function renderRecent(){
+ const list=$("recentList");
+ list.replaceChildren();
+
+ const recent=[...allShops].slice(-4).reverse();
+
+ if(!recent.length){
+  const empty=document.createElement("div");
+  empty.className="empty";
+  empty.textContent="No shops available yet.";
+  list.append(empty);
+  return;
+ }
+
+ recent.forEach(shop=>list.append(createShopCard(shop)));
+}
+
+// SEARCH & FILTER
+$("searchInput").addEventListener("input",renderShops);
+$("filterStatus").addEventListener("change",renderShops);
+
+// EDIT SHOP
+function editShop(shop){
+ $("editId").value=shop.id;
+ $("shopName").value=shop.name||"";
+ $("imageUrl").value=shop.imageUrl||"";
+ $("description").value=shop.description||"";
+ $("shopLink").value=shop.link||"";
+ $("status").value=shop.status||"active";
+
+ $("formTitle").textContent="Update Shop Details";
+ $("saveBtn").innerHTML='<i class="fa-solid fa-check"></i> Update Shop';
+ $("cancelBtn").classList.remove("hidden");
+
+ $("formPanel").scrollIntoView({behavior:"smooth"});
+}
+
+// DELETE SHOP
+async function deleteShop(shop){
+ if(!confirm("Are you sure you want to delete "+shop.name+"?"))return;
+
+ try{
+  await deleteDoc(doc(db,"shops",shop.id));
+ }catch(error){
+  alert("Delete failed: "+error.message);
+ }
+}
+
+// SAVE / UPDATE SHOP
 $("shopForm").addEventListener("submit",async event=>{
-event.preventDefault();
+ event.preventDefault();
 
-if(!currentUser) return;
+ if(!currentUser)return;
 
-const name = $("shopName").value.trim();
-const imageUrl = $("imageUrl").value.trim();
-const description = $("description").value.trim();
-const link = $("shopLink").value.trim();
-const status = $("status").value;
+ const name=$("shopName").value.trim();
+ const imageUrl=$("imageUrl").value.trim();
+ const description=$("description").value.trim();
+ const link=$("shopLink").value.trim();
+ const status=$("status").value;
 
-if(!validURL(imageUrl) || !validURL(link)){
-message("Please enter valid HTTP or HTTPS URLs.");
-return;
-}
+ if(!name){
+  showMessage("Please enter shop name.");
+  return;
+ }
 
-const data = {
-name,
-imageUrl,
-description,
-link,
-status
-};
+ if(!validURL(imageUrl)||!validURL(link)){
+  showMessage("Please enter valid HTTP or HTTPS URLs.");
+  return;
+ }
 
-$("saveBtn").disabled = true;
+ const data={name,imageUrl,description,link,status};
 
-try {
-const id = $("editId").value;
+ $("saveBtn").disabled=true;
 
-if(id) {
-await updateDoc(doc(db,"shops",id),data);
-message("Shop updated successfully!","green");
-} else {
-await addDoc(collection(db,"shops"),{
-...data,
-createdAt:serverTimestamp()
+ try{
+  const id=$("editId").value;
+
+  if(id){
+   await updateDoc(doc(db,"shops",id),data);
+   showMessage("Shop updated successfully!","green");
+  }else{
+   await addDoc(collection(db,"shops"),{
+    ...data,
+    createdAt:serverTimestamp()
+   });
+   showMessage("New shop added successfully!","green");
+  }
+
+  resetForm();
+
+ }catch(error){
+  showMessage("Error: "+error.message);
+ }finally{
+  $("saveBtn").disabled=false;
+ }
 });
-message("Shop added successfully!","green");
-}
-
-resetForm();
-
-} catch(error) {
-message("Error: "+error.message);
-} finally {
-$("saveBtn").disabled = false;
-}
-});
-
-function renderShops(shops) {
-$("shopCount").textContent = shops.length+" shops found";
-const list = $("shopList");
-list.replaceChildren();
-
-if(!shops.length){
-list.textContent="No shops added yet.";
-return;
-}
-
-shops.forEach(shop=>{
-const box=document.createElement("div");
-box.className="shop";
-
-const img=document.createElement("img");
-img.alt="Shop logo";
-img.src=validURL(shop.imageUrl || "") ? shop.imageUrl : "https://placehold.co/100?text=Shop";
-
-const details=document.createElement("div");
-details.className="shop-details";
-
-const title=document.createElement("strong");
-title.textContent=shop.name || "Unnamed Shop";
-
-const desc=document.createElement("p");
-desc.textContent=shop.description || "";
-
-const status=document.createElement("p");
-status.className="status";
-status.textContent=shop.status || "active";
-
-details.append(title,desc,status);
-
-const actions=document.createElement("div");
-actions.className="actions";
-
-const edit=document.createElement("button");
-edit.className="secondary";
-edit.textContent="Edit";
-
-edit.onclick=()=>{
-$("editId").value=shop.id;
-$("shopName").value=shop.name || "";
-$("imageUrl").value=shop.imageUrl || "";
-$("description").value=shop.description || "";
-$("shopLink").value=shop.link || "";
-$("status").value=shop.status || "active";
-$("formTitle").textContent="Edit Shop";
-$("saveBtn").textContent="Update Shop";
-$("cancelBtn").classList.remove("hidden");
-window.scrollTo({top:0,behavior:"smooth"});
-};
-
-const del=document.createElement("button");
-del.className="danger";
-del.textContent="Delete";
-
-del.onclick=async()=>{
-if(!confirm("Are you sure you want to delete this shop?")) return;
-
-try{
-await deleteDoc(doc(db,"shops",shop.id));
-} catch(error) {
-alert("Delete failed: "+error.message);
-}
-};
-
-actions.append(edit,del);
-box.append(img,details,actions);
-list.append(box);
-});
-}
 
 $("cancelBtn").addEventListener("click",resetForm);
 
