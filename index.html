@@ -4,57 +4,482 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FOOD BOX 2 | Food & Shopping Directory</title>
-<meta name="description" content="Discover food shops, restaurants and offers at FOOD BOX 2.">
+<meta name="theme-color" content="#f5ecdf">
+<title>FOOD BOX 2 - Discover Shops</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-body{font-family:Arial,sans-serif;background:#f7f7f7;color:#222}
-header{background:#171717;color:white;padding:18px 6%;display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
-.brand{font-size:27px;font-weight:800;letter-spacing:1px}
-.brand span{color:#ff9d28}
-.header-text{font-size:13px;color:#ddd}
-.hero{background:linear-gradient(120deg,#211b17,#56321b);color:white;text-align:center;padding:65px 20px}
-.hero h1{font-size:38px;margin-bottom:12px}
-.hero h1 span{color:#ff9d28}
-.hero p{color:#eee;font-size:15px}
-.search-area{max-width:620px;margin:25px auto 0}
-.search-area input{width:100%;padding:16px 20px;border:0;border-radius:9px;font-size:16px;outline:none}
-main{max-width:1200px;margin:35px auto;padding:0 20px}
-.section-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px;gap:10px}
-.section-heading h2{font-size:24px}
-.count{color:#777;font-size:13px}
-.shop-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:22px}
-.shop-card{background:white;border-radius:13px;overflow:hidden;border:1px solid #eee;box-shadow:0 3px 15px #0000000b;transition:.2s}
-.shop-card:hover{transform:translateY(-4px);box-shadow:0 8px 24px #00000014}
-.shop-image-link{display:flex;height:175px;background:#fff5e9;align-items:center;justify-content:center;text-decoration:none;overflow:hidden}
-.shop-image{width:100%;height:100%;object-fit:contain;padding:12px}
-.shop-info{padding:17px}
-.shop-info h3{font-size:19px;margin-bottom:9px}
-.shop-info p{font-size:13px;line-height:1.6;color:#777;min-height:40px;overflow-wrap:anywhere}
-.new-badge{display:inline-block;background:#e9f8ec;color:#16843a;font-size:10px;font-weight:bold;padding:5px 9px;border-radius:20px;margin:12px 0}
-.visit-btn{display:block;text-align:center;background:#ff941f;color:#171717;padding:12px;border-radius:7px;text-decoration:none;font-weight:bold;font-size:14px}
-.visit-btn:hover{background:#ffad48}
-.empty{text-align:center;padding:55px 15px;color:#777;grid-column:1/-1}
-.empty strong{display:block;color:#444;font-size:20px;margin-bottom:10px}
-footer{text-align:center;background:#171717;color:#ccc;padding:24px 15px;margin-top:60px;font-size:13px}
-footer span{color:#ff9d28}
-.loading{text-align:center;padding:50px;color:#777;grid-column:1/-1}
-@media(max-width:600px){
-header{padding:15px 5%}
-.brand{font-size:23px}
-.hero{padding:48px 15px}
-.hero h1{font-size:29px}
-.section-heading h2{font-size:20px}
-.shop-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.shop-image-link{height:130px}
-.shop-info{padding:12px}
-.shop-info h3{font-size:16px}
-.shop-info p{font-size:12px}
-.visit-btn{font-size:12px;padding:10px 5px}
+:root {
+  --bg: #f5ecdf;
+  --beige: #eadbc7;
+  --cream: #fffaf2;
+  --orange: #d9853c;
+  --orange-dark: #b9682d;
+  --brown: #59432f;
+  --text: #493a2c;
+  --muted: #8b7967;
+  --glass: rgba(255,255,255,.62);
+  --border: rgba(255,255,255,.85);
+  --shadow: 0 12px 35px rgba(91,70,51,.09);
 }
-@media(max-width:360px){
-.shop-grid{grid-template-columns:1fr}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  font-family: 'DM Sans', sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(circle at 5% 5%, #fff9ed, transparent 35%),
+    radial-gradient(circle at 95% 15%, #ead2b5, transparent 35%),
+    linear-gradient(135deg, #f8f1e7, #eddfcc);
+  background-attachment: fixed;
+}
+
+button, input {
+  font-family: inherit;
+}
+
+.container {
+  width: min(1200px, 92%);
+  margin: auto;
+}
+
+/* HEADER */
+
+header {
+  position: sticky;
+  top: 12px;
+  z-index: 1000;
+  width: min(1200px, 94%);
+  margin: 12px auto 0;
+  padding: 14px 22px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: rgba(255,255,255,.62);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: var(--shadow);
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo-icon {
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  border-radius: 15px;
+  color: white;
+  font-size: 21px;
+  background: linear-gradient(135deg,#e9a65f,#c66d2c);
+  box-shadow: 0 5px 15px rgba(201,109,43,.2);
+}
+
+.logo h2 {
+  font-family: 'Playfair Display',serif;
+  color: var(--brown);
+  font-size: 22px;
+}
+
+.logo small {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: var(--muted);
+  font-weight: 800;
+}
+
+.header-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.header-btn {
+  border: 1px solid #eadbc8;
+  border-radius: 12px;
+  background: rgba(255,255,255,.7);
+  color: var(--brown);
+  padding: 11px 15px;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.header-btn:hover {
+  background: white;
+  transform: translateY(-2px);
+}
+
+/* HERO */
+
+.hero {
+  text-align: center;
+  padding: 78px 10px 42px;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 17px;
+  border: 1px solid white;
+  border-radius: 40px;
+  background: rgba(255,255,255,.6);
+  color: var(--orange-dark);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+  backdrop-filter: blur(12px);
+}
+
+.hero h1 {
+  margin-top: 23px;
+  font-family: 'Playfair Display',serif;
+  font-size: clamp(38px,6vw,68px);
+  line-height: 1.12;
+  color: var(--brown);
+}
+
+.hero h1 span {
+  color: var(--orange);
+}
+
+.hero p {
+  max-width: 570px;
+  margin: 18px auto 0;
+  color: var(--muted);
+  line-height: 1.8;
+  font-size: 15px;
+}
+
+/* SEARCH */
+
+.search-box {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: 660px;
+  margin: 30px auto 0;
+  padding: 9px;
+  border: 1px solid white;
+  border-radius: 18px;
+  background: rgba(255,255,255,.7);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  box-shadow: 0 12px 35px rgba(91,70,51,.1);
+}
+
+.search-box > i {
+  color: var(--orange);
+  margin-left: 13px;
+}
+
+.search-box input {
+  flex: 1;
+  min-width: 0;
+  padding: 13px 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--text);
+  font-size: 14px;
+}
+
+.search-box input::placeholder {
+  color: #a69583;
+}
+
+.search-box button {
+  padding: 13px 21px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(135deg,#e8a35e,#c66d2c);
+  color: white;
+  font-weight: 800;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.search-box button:hover {
+  background: var(--orange-dark);
+}
+
+/* SHOP SECTION */
+
+.section {
+  padding: 35px 0 85px;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.section-header h2 {
+  font-family: 'Playfair Display',serif;
+  color: var(--brown);
+  font-size: 29px;
+}
+
+.shop-count {
+  padding: 9px 15px;
+  border: 1px solid white;
+  border-radius: 30px;
+  background: rgba(255,255,255,.65);
+  color: var(--orange-dark);
+  font-size: 11px;
+  font-weight: 800;
+}
+
+/* SHOP CARDS */
+
+.shop-grid {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 25px;
+}
+
+.shop-card {
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,.9);
+  border-radius: 23px;
+  background: rgba(255,255,255,.6);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: 0 10px 30px rgba(91,70,51,.08);
+  transition: transform .3s, box-shadow .3s;
+}
+
+.shop-card:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 20px 40px rgba(91,70,51,.15);
+}
+
+.shop-image {
+  position: relative;
+  height: 210px;
+  overflow: hidden;
+  background: #eadbc7;
+}
+
+.shop-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .4s;
+}
+
+.shop-card:hover .shop-image img {
+  transform: scale(1.07);
+}
+
+.image-fallback {
+  height: 100%;
+  display: grid;
+  place-items: center;
+  color: #bd9873;
+  font-size: 48px;
+}
+
+.shop-info {
+  padding: 21px;
+}
+
+.shop-info h3 {
+  color: var(--brown);
+  font-size: 19px;
+  font-weight: 800;
+  margin-bottom: 9px;
+  overflow-wrap: anywhere;
+}
+
+.shop-info p {
+  min-height: 44px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+
+.shop-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-top: 19px;
+}
+
+.verified {
+  color: #94795c;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.verified i {
+  color: #6b9a62;
+}
+
+.visit-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 15px;
+  border-radius: 11px;
+  background: linear-gradient(135deg,#e8a35e,#c66d2c);
+  color: white;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 800;
+  transition: .2s;
+}
+
+.visit-btn:hover {
+  background: var(--orange-dark);
+  transform: translateY(-2px);
+}
+
+/* EMPTY AND ERROR STATES */
+
+.message-box {
+  grid-column: 1/-1;
+  padding: 60px 20px;
+  border: 1px solid white;
+  border-radius: 22px;
+  background: rgba(255,255,255,.55);
+  text-align: center;
+  backdrop-filter: blur(15px);
+}
+
+.message-box > i {
+  margin-bottom: 15px;
+  color: var(--orange);
+  font-size: 38px;
+}
+
+.message-box h3 {
+  margin-bottom: 8px;
+  color: var(--brown);
+}
+
+.message-box p {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.spinner {
+  width: 38px;
+  height: 38px;
+  margin: 0 auto 17px;
+  border: 4px solid #eadbc7;
+  border-top-color: var(--orange);
+  border-radius: 50%;
+  animation: spin .8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* FOOTER */
+
+footer {
+  padding: 28px 15px;
+  border-top: 1px solid rgba(255,255,255,.7);
+  background: rgba(255,255,255,.35);
+  text-align: center;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+footer strong {
+  color: var(--orange-dark);
+}
+
+/* RESPONSIVE */
+
+@media(max-width:900px) {
+  .shop-grid {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+}
+
+@media(max-width:600px) {
+  header {
+    padding: 12px 14px;
+  }
+
+  .logo h2 {
+    font-size: 18px;
+  }
+
+  .logo small {
+    font-size: 8px;
+  }
+
+  .logo-icon {
+    width: 41px;
+    height: 41px;
+  }
+
+  .hero {
+    padding-top: 55px;
+  }
+
+  .hero p {
+    font-size: 13px;
+  }
+
+  .search-box {
+    gap: 8px;
+  }
+
+  .search-box button {
+    padding: 12px 14px;
+  }
+
+  .section-header h2 {
+    font-size: 23px;
+  }
+
+  .shop-grid {
+    grid-template-columns: 1fr;
+    gap: 19px;
+  }
+
+  .shop-image {
+    height: 225px;
+  }
+}
+
+@media(max-width:360px) {
+  .shop-bottom {
+    align-items: flex-start;
+    flex-direction: column;
+  }
 }
 </style>
 </head>
@@ -62,40 +487,111 @@ header{padding:15px 5%}
 <body>
 
 <header>
-  <div class="brand">FOOD BOX <span>2</span></div>
-  <div class="header-text">Discover • Explore • Visit</div>
+  <div class="navbar">
+    <div class="logo">
+      <div class="logo-icon">
+        <i class="fa-solid fa-utensils"></i>
+      </div>
+
+      <div>
+        <h2>FOOD BOX 2</h2>
+        <small>DISCOVER • EXPLORE • ENJOY</small>
+      </div>
+    </div>
+
+    <div class="header-actions">
+      <button class="header-btn" id="homeBtn" aria-label="Home">
+        <i class="fa-solid fa-house"></i>
+      </button>
+    </div>
+  </div>
 </header>
 
-<section class="hero">
-  <h1>Welcome to <span>FOOD BOX 2</span></h1>
-  <p>Discover your favourite shops, restaurants and food destinations.</p>
-  <div class="search-area">
-    <input type="search" id="searchInput"
-      placeholder="Search shops and restaurants...">
-  </div>
-</section>
+<main class="container">
 
-<main>
-  <div class="section-heading">
-    <h2>Explore Shops</h2>
-    <div class="count" id="shopCount">Loading...</div>
-  </div>
+  <section class="hero">
 
-  <div class="shop-grid" id="shopGrid">
-    <div class="loading">Loading shops...</div>
-  </div>
+    <div class="hero-badge">
+      <i class="fa-solid fa-star"></i>
+      YOUR SHOPPING DISCOVERY DESTINATION
+    </div>
+
+    <h1>
+      Discover Your<br>
+      <span>Favourite Shops</span>
+    </h1>
+
+    <p>
+      Explore amazing shops, discover new places and find
+      exactly what you are looking for — all in one place.
+    </p>
+
+    <div class="search-box">
+      <i class="fa-solid fa-magnifying-glass"></i>
+
+      <input
+        type="search"
+        id="searchInput"
+        placeholder="Search shops by name or description..."
+        autocomplete="off"
+      >
+
+      <button id="searchBtn">Search</button>
+    </div>
+
+  </section>
+
+  <section class="section">
+
+    <div class="section-header">
+      <h2>Explore Shops</h2>
+      <div class="shop-count" id="shopCount">Loading...</div>
+    </div>
+
+    <div class="shop-grid" id="shopGrid">
+
+      <div class="message-box">
+        <div class="spinner"></div>
+        <h3>Loading Shops...</h3>
+        <p>Please wait while we discover shops for you.</p>
+      </div>
+
+    </div>
+
+  </section>
+
 </main>
 
 <footer>
-  © 2026 <span>FOOD BOX 2</span> | All Rights Reserved
+  © <span id="year"></span>
+  <strong>FOOD BOX 2</strong>
+  · Made for discovery.
 </footer>
 
 <script type="module">
-import { initializeApp }
-  from "https://www.gstatic.com/firebasejs/12.7.0/firebase-app.js";
 
-import { getFirestore, collection, onSnapshot }
-  from "https://www.gstatic.com/firebasejs/12.7.0/firebase-firestore.js";
+/* ======================================
+   FIREBASE IMPORTS
+====================================== */
+
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/12.7.0/firebase-app.js";
+
+import {
+  getFirestore,
+  collection,
+  onSnapshot
+}
+from "https://www.gstatic.com/firebasejs/12.7.0/firebase-firestore.js";
+
+
+/* ======================================
+   FIREBASE CONFIGURATION
+
+   IMPORTANT:
+   Use your existing working Firebase values.
+   Do not change your actual API key or App ID.
+====================================== */
 
 // For Firebase JS SDK v7.20.0 and later, measurementId is optional
 const firebaseConfig = {
@@ -107,127 +603,319 @@ const firebaseConfig = {
   appId: "1:774279571546:web:1e97a8eefddbf6cd17d063",
   measurementId: "G-TT0Y8GVQ73"
 };
-const grid = document.getElementById("shopGrid");
-const searchInput = document.getElementById("searchInput");
+
+
+/* ======================================
+   INITIALIZE FIREBASE
+====================================== */
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+
+/* ======================================
+   HTML ELEMENTS
+====================================== */
+
+const shopGrid = document.getElementById("shopGrid");
 const shopCount = document.getElementById("shopCount");
+const searchInput = document.getElementById("searchInput");
+const searchBtn = document.getElementById("searchBtn");
 
 let allShops = [];
 
-function safeLink(value) {
-  try {
-    const url = new URL(value);
-    return ["http:", "https:"].includes(url.protocol) ? url.href : null;
-  } catch {
-    return null;
-  }
+document.getElementById("year").textContent =
+  new Date().getFullYear();
+
+document.getElementById("homeBtn").addEventListener("click", () => {
+  window.scrollTo({ top: 0, behavior: "smooth" });
+});
+
+
+/* ======================================
+   SAFE TEXT
+====================================== */
+
+function safeText(value) {
+  return typeof value === "string" ? value : "";
 }
 
-function makeShopCard(shop) {
-  const link = safeLink(shop.link);
-  if (!link) return null;
+
+/* ======================================
+   SAFE URL
+====================================== */
+
+function safeUrl(value) {
+  try {
+    const url = new URL(value);
+
+    if (
+      url.protocol === "https:" ||
+      url.protocol === "http:"
+    ) {
+      return url.href;
+    }
+
+  } catch (error) {}
+
+  return "";
+}
+
+
+/* ======================================
+   MESSAGE DISPLAY
+====================================== */
+
+function showMessage(iconClass, title, description) {
+
+  shopGrid.replaceChildren();
+
+  const box = document.createElement("div");
+  box.className = "message-box";
+
+  const icon = document.createElement("i");
+  icon.className = iconClass;
+
+  const heading = document.createElement("h3");
+  heading.textContent = title;
+
+  const paragraph = document.createElement("p");
+  paragraph.textContent = description;
+
+  box.append(icon, heading, paragraph);
+
+  shopGrid.appendChild(box);
+}
+
+
+/* ======================================
+   SHOP IMAGE
+====================================== */
+
+function createShopImage(shop) {
+
+  const imageArea = document.createElement("div");
+  imageArea.className = "shop-image";
+
+  const imageUrl = safeUrl(shop.imageUrl || shop.image);
+
+  if (imageUrl) {
+
+    const img = document.createElement("img");
+
+    img.src = imageUrl;
+    img.alt = safeText(shop.name) || "Shop image";
+    img.loading = "lazy";
+
+    img.onerror = () => {
+
+      const fallback = document.createElement("div");
+      fallback.className = "image-fallback";
+
+      const icon = document.createElement("i");
+      icon.className = "fa-solid fa-store";
+
+      fallback.appendChild(icon);
+      img.replaceWith(fallback);
+
+    };
+
+    imageArea.appendChild(img);
+
+  } else {
+
+    const fallback = document.createElement("div");
+    fallback.className = "image-fallback";
+
+    const icon = document.createElement("i");
+    icon.className = "fa-solid fa-store";
+
+    fallback.appendChild(icon);
+    imageArea.appendChild(fallback);
+
+  }
+
+  return imageArea;
+}
+
+
+/* ======================================
+   SHOP CARD
+====================================== */
+
+function createShopCard(shop) {
 
   const card = document.createElement("article");
   card.className = "shop-card";
 
-  const imageLink = document.createElement("a");
-  imageLink.className = "shop-image-link";
-  imageLink.href = link;
-  imageLink.target = "_blank";
-  imageLink.rel = "noopener noreferrer";
-
-  const img = document.createElement("img");
-  img.className = "shop-image";
-  img.alt = shop.name || "Shop logo";
-  img.loading = "lazy";
-
-  const imageUrl = safeLink(shop.imageUrl || shop.image || "");
-  img.src = imageUrl || "https://placehold.co/400x300?text=Shop";
-  imageLink.appendChild(img);
+  const imageArea = createShopImage(shop);
 
   const info = document.createElement("div");
   info.className = "shop-info";
 
   const name = document.createElement("h3");
-  name.textContent = shop.name || "Shop";
+  name.textContent =
+    safeText(shop.name) || "Unnamed Shop";
 
   const description = document.createElement("p");
-  description.textContent = shop.description || "Explore this shop.";
+  description.textContent =
+    safeText(shop.description) ||
+    "Explore this shop and discover more.";
 
-  const badge = document.createElement("span");
-  badge.className = "new-badge";
-  badge.textContent = "NEW";
+  const bottom = document.createElement("div");
+  bottom.className = "shop-bottom";
 
-  const button = document.createElement("a");
-  button.className = "visit-btn";
-  button.href = link;
-  button.target = "_blank";
-  button.rel = "noopener noreferrer";
-  button.textContent = "NEW TAB ↗";
+  const verified = document.createElement("span");
+  verified.className = "verified";
 
-  info.append(name, description, badge, button);
-  card.append(imageLink, info);
+  const verifiedIcon = document.createElement("i");
+  verifiedIcon.className = "fa-solid fa-circle-check";
+
+  verified.append(
+    verifiedIcon,
+    document.createTextNode(" VERIFIED LISTING")
+  );
+
+  bottom.appendChild(verified);
+
+  const linkUrl = safeUrl(shop.link);
+
+  if (linkUrl) {
+
+    const visit = document.createElement("a");
+
+    visit.className = "visit-btn";
+    visit.href = linkUrl;
+    visit.target = "_blank";
+    visit.rel = "noopener noreferrer";
+
+    visit.appendChild(
+      document.createTextNode("Visit Shop ")
+    );
+
+    const arrow = document.createElement("i");
+    arrow.className = "fa-solid fa-arrow-up-right-from-square";
+
+    visit.appendChild(arrow);
+    bottom.appendChild(visit);
+
+  }
+
+  info.append(name, description, bottom);
+  card.append(imageArea, info);
 
   return card;
 }
 
-function renderShops() {
-  const term = searchInput.value.trim().toLowerCase();
 
-  const filtered = allShops.filter(shop =>
-    (shop.status || "active") === "active" &&
-    (
-      (shop.name || "").toLowerCase().includes(term) ||
-      (shop.description || "").toLowerCase().includes(term)
-    )
-  );
+/* ======================================
+   DISPLAY SHOPS
+====================================== */
 
-  grid.replaceChildren();
-  shopCount.textContent = filtered.length + " Shops";
+function displayShops(shops) {
 
-  if (!filtered.length) {
-    const empty = document.createElement("div");
-    empty.className = "empty";
+  shopGrid.replaceChildren();
 
-    const heading = document.createElement("strong");
-    heading.textContent = term ? "No shops found" : "Coming Soon!";
+  shopCount.textContent =
+    shops.length + " SHOPS";
 
-    const message = document.createElement("p");
-    message.textContent = term
-      ? "Try another shop name."
-      : "Our shops will appear here soon.";
+  if (shops.length === 0) {
 
-    empty.append(heading, message);
-    grid.appendChild(empty);
+    showMessage(
+      "fa-solid fa-store",
+      "No Shops Found",
+      "Try another search or check back later."
+    );
+
     return;
   }
 
-  filtered.forEach(shop => {
-    const card = makeShopCard(shop);
-    if (card) grid.appendChild(card);
+  const fragment = document.createDocumentFragment();
+
+  shops.forEach(shop => {
+    fragment.appendChild(createShopCard(shop));
   });
+
+  shopGrid.appendChild(fragment);
 }
 
-searchInput.addEventListener("input", renderShops);
 
-try {
-  const app = initializeApp(firebaseConfig);
-  const db = getFirestore(app);
+/* ======================================
+   SEARCH FUNCTIONALITY
+====================================== */
 
-  onSnapshot(collection(db, "shops"), snapshot => {
-    allShops = snapshot.docs.map(doc => ({
-      id: doc.id,
-      ...doc.data()
-    }));
-    renderShops();
-  }, error => {
-    console.error(error);
-    grid.innerHTML = '<div class="empty">Unable to load shops. Please try again later.</div>';
-    shopCount.textContent = "";
+function searchShops() {
+
+  const query = searchInput.value
+    .trim()
+    .toLowerCase();
+
+  const filtered = allShops.filter(shop => {
+
+    const name = safeText(shop.name).toLowerCase();
+
+    const description =
+      safeText(shop.description).toLowerCase();
+
+    return (
+      name.includes(query) ||
+      description.includes(query)
+    );
+
   });
-} catch (error) {
-  console.error(error);
-  grid.innerHTML = '<div class="empty">Firebase configuration is pending.</div>';
+
+  displayShops(filtered);
 }
+
+searchInput.addEventListener("input", searchShops);
+
+searchBtn.addEventListener("click", searchShops);
+
+
+/* ======================================
+   FIRESTORE LIVE DATA
+
+   Collection: shops
+   Only ACTIVE shops are displayed.
+====================================== */
+
+onSnapshot(
+  collection(db, "shops"),
+
+  (snapshot) => {
+
+    allShops = snapshot.docs
+
+      .map(document => ({
+        id: document.id,
+        ...document.data()
+      }))
+
+      .filter(shop =>
+        String(shop.status || "")
+          .trim()
+          .toLowerCase() === "active"
+      );
+
+    searchShops();
+
+  },
+
+  (error) => {
+
+    console.error("Firebase Error:", error);
+
+    shopCount.textContent = "Unavailable";
+
+    showMessage(
+      "fa-solid fa-triangle-exclamation",
+      "Unable to Load Shops",
+      "Please check Firebase configuration, internet connection and Firestore permissions."
+    );
+
+  }
+);
+
 </script>
 
 </body>
