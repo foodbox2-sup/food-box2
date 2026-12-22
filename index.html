@@ -59,7 +59,6 @@ const firebaseConfig = {
   appId: "1:774279571546:web:1e97a8eefddbf6cd17d063",
   measurementId: "G-TT0Y8GVQ73"
 };
-
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
@@ -75,10 +74,23 @@ let unsubscribeAdminShops = null;
 /* CUSTOMER FUNCTIONS */
 function safeText(value){return typeof value === "string" ? value : "";}
 function safeUrl(value){try{const u=new URL(value);return ["https:","http:"].includes(u.protocol)?u.href:"";}catch{return "";}}
+// Convert Google Drive sharing links into an embeddable image URL.
+function safeImageUrl(value){
+ const raw=safeUrl(value); if(!raw) return "";
+ try{
+  const u=new URL(raw); let id="";
+  if(u.hostname.endsWith("drive.google.com")){
+   const m=u.pathname.match(/\/file\/d\/([^/]+)/);
+   id=m?m[1]:(u.searchParams.get("id")||"");
+   if(id) return "https://drive.google.com/thumbnail?id="+encodeURIComponent(id)+"&sz=w1200";
+  }
+  return raw;
+ }catch{return "";}
+}
 function showCustomerMessage(icon,title,description){const box=document.createElement("div");box.className="message-box";const i=document.createElement("i");i.className=icon;const h=document.createElement("h3");h.textContent=title;const p=document.createElement("p");p.textContent=description;box.append(i,h,p);$("shopGrid").replaceChildren(box);}
 function createShopCard(shop){
  const card=document.createElement("article");card.className="shop-card";
- const imageArea=document.createElement("div");imageArea.className="shop-image";const imageUrl=safeUrl(shop.imageUrl||shop.image);
+ const imageArea=document.createElement("div");imageArea.className="shop-image";const imageUrl=safeImageUrl(shop.imageUrl||shop.image);
  if(imageUrl){const img=document.createElement("img");img.src=imageUrl;img.alt=safeText(shop.name)||"Shop image";img.loading="lazy";img.onerror=()=>{const f=document.createElement("div");f.className="image-fallback";f.innerHTML='<i class="fa-solid fa-store"></i>';img.replaceWith(f);};imageArea.append(img);}else{const f=document.createElement("div");f.className="image-fallback";f.innerHTML='<i class="fa-solid fa-store"></i>';imageArea.append(f);}
  const info=document.createElement("div");info.className="shop-info";const name=document.createElement("h3");name.textContent=safeText(shop.name)||"Unnamed Shop";const desc=document.createElement("p");desc.textContent=safeText(shop.description)||"Explore this shop and discover more.";const bottom=document.createElement("div");bottom.className="shop-bottom";const verified=document.createElement("span");verified.className="verified";verified.innerHTML='<i class="fa-solid fa-circle-check"></i> VERIFIED LISTING';bottom.append(verified);
  const link=safeUrl(shop.link);if(link){const a=document.createElement("a");a.className="visit-btn";a.href=link;a.target="_blank";a.rel="noopener noreferrer";a.textContent="Visit Shop ";const icon=document.createElement("i");icon.className="fa-solid fa-arrow-up-right-from-square";a.append(icon);bottom.append(a);}info.append(name,desc,bottom);card.append(imageArea,info);return card;
@@ -118,7 +130,7 @@ $("goManageShops").addEventListener("click",()=>showAdminPage("shops"));
 /* ADMIN TABLE AND DASHBOARD */
 function renderAdmin(){if(!currentUser)return;const total=allShops.length,active=allShops.filter(s=>String(s.status||"").toLowerCase()==="active").length;$("totalShops").textContent=total;$("activeShops").textContent=active;$("inactiveShops").textContent=total-active;$("adminEmail").textContent=currentUser.email||"Signed-in user";
  const recent=[...allShops].slice(0,5);$("recentShopRows").replaceChildren();if(!recent.length){$("recentShopRows").innerHTML='<tr><td colspan="3" class="empty-row">No shops added yet.</td></tr>';}else recent.forEach(s=>{const tr=document.createElement("tr");tr.innerHTML=`<td></td><td><span class="status ${s.status==='active'?'active':'inactive'}">${s.status==='active'?'ACTIVE':'INACTIVE'}</span></td><td>${s.createdAt?.toDate?s.createdAt.toDate().toLocaleDateString():"—"}</td>`;tr.children[0].textContent=s.name||"Unnamed Shop";$("recentShopRows").append(tr);});renderShopTable();}
-function renderShopTable(){const q=$("adminSearch").value.trim().toLowerCase();const rows=allShops.filter(s=>safeText(s.name).toLowerCase().includes(q));$("shopRows").replaceChildren();if(!rows.length){$("shopRows").innerHTML='<tr><td colspan="4" class="empty-row">No shops found.</td></tr>';return;}rows.forEach(s=>{const tr=document.createElement("tr");const image=safeUrl(s.imageUrl||s.image);const imgCell=document.createElement("td");if(image){const img=document.createElement("img");img.src=image;img.alt="";img.onerror=()=>img.remove();imgCell.append(img);}else imgCell.textContent="—";const name=document.createElement("td");name.textContent=s.name||"Unnamed Shop";const status=document.createElement("td");const badge=document.createElement("span");badge.className="status "+(s.status==="active"?"active":"inactive");badge.textContent=s.status==="active"?"ACTIVE":"INACTIVE";status.append(badge);const actions=document.createElement("td");const wrap=document.createElement("div");wrap.className="action-row";const edit=document.createElement("button");edit.className="small-btn btn-light";edit.innerHTML='<i class="fa-solid fa-pen"></i> Edit';edit.onclick=()=>editShop(s);const toggle=document.createElement("button");toggle.className="small-btn "+(s.status==="active"?"btn-light":"btn-green");toggle.textContent=s.status==="active"?"Deactivate":"Activate";toggle.onclick=()=>toggleShop(s);const del=document.createElement("button");del.className="small-btn btn-red";del.innerHTML='<i class="fa-solid fa-trash"></i> Delete';del.onclick=()=>removeShop(s);wrap.append(edit,toggle,del);actions.append(wrap);tr.append(imgCell,name,status,actions);$("shopRows").append(tr);});}
+function renderShopTable(){const q=$("adminSearch").value.trim().toLowerCase();const rows=allShops.filter(s=>safeText(s.name).toLowerCase().includes(q));$("shopRows").replaceChildren();if(!rows.length){$("shopRows").innerHTML='<tr><td colspan="4" class="empty-row">No shops found.</td></tr>';return;}rows.forEach(s=>{const tr=document.createElement("tr");const image=safeImageUrl(s.imageUrl||s.image);const imgCell=document.createElement("td");if(image){const img=document.createElement("img");img.src=image;img.alt="";img.onerror=()=>img.remove();imgCell.append(img);}else imgCell.textContent="—";const name=document.createElement("td");name.textContent=s.name||"Unnamed Shop";const status=document.createElement("td");const badge=document.createElement("span");badge.className="status "+(s.status==="active"?"active":"inactive");badge.textContent=s.status==="active"?"ACTIVE":"INACTIVE";status.append(badge);const actions=document.createElement("td");const wrap=document.createElement("div");wrap.className="action-row";const edit=document.createElement("button");edit.className="small-btn btn-light";edit.innerHTML='<i class="fa-solid fa-pen"></i> Edit';edit.onclick=()=>editShop(s);const toggle=document.createElement("button");toggle.className="small-btn "+(s.status==="active"?"btn-light":"btn-green");toggle.textContent=s.status==="active"?"Deactivate":"Activate";toggle.onclick=()=>toggleShop(s);const del=document.createElement("button");del.className="small-btn btn-red";del.innerHTML='<i class="fa-solid fa-trash"></i> Delete';del.onclick=()=>removeShop(s);wrap.append(edit,toggle,del);actions.append(wrap);tr.append(imgCell,name,status,actions);$("shopRows").append(tr);});}
 $("adminSearch").addEventListener("input",renderShopTable);
 
 /* SHOP FORM */
